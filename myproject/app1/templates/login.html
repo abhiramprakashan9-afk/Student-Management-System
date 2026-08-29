@@ -1,0 +1,389 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    :root {
+      --bg: #f2f8fd;
+      --card: #ffffff;
+      --primary: #1f6feb;
+      --secondary: #0f72e5;
+      --text: #1b264a;
+      --muted: #5b6f8b;
+      --radius: 14px;
+      --shadow: 0 18px 28px rgba(23, 45, 92, .12);
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background: linear-gradient(120deg, #d8e9ff 0%, #f8fafd 100%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .card {
+      width: min(420px, 95vw);
+      background: var(--card);
+      border: 1px solid rgba(31, 111, 222, .15);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+    }
+    .card h1 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 1.8rem;
+    }
+    .card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #334268;
+      font-size: .95rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c8d7ea;
+      border-radius: 8px;
+      background: #fbfdff;
+      color: #1b264a;
+      font-size: 1rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(31, 111, 222, .14);
+      outline: none;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      height: 44px;
+      border-radius: 11px;
+      color: white;
+      background: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(31, 107, 238, .25);
+    }
+    .extra {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .extra a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .extra a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+    <h1>LOGIN PAGE</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        <input type="text" name="user_name" placeholder="enter username"><br><br>
+        <input type="password" name="password" placeholder="enter password"><br><br>
+        <input type="submit" value="LOGIN">
+    </form>
+
+    <article class="card">
+    <h1>Login</h1>
+    <p>Sign in with your credentials to continue.</p>
+    <form action="" method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="user_name">Username</label>
+        <input id="user_name" type="text" name="user_name" placeholder="Enter username" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" placeholder="Enter password" required />
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </article>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 400px;
+            padding: 48px 32px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: #333;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            color: #999;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        .form-group input::placeholder {
+            color: #bbb;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input:hover:not(:focus) {
+            border-color: #d0d0d0;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            letter-spacing: 0.3px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 24px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .footer-text a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .footer-text a:hover {
+            color: #764ba2;
+            /* text-decoration: underline; */
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 4px solid #c33;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #363;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 4px solid #363;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>Welcome</h1>
+            <p>Student Management System</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == 'error' %}
+                    <div class="error-message" id="error-msg">
+                        {{ message }}
+                    </div>
+                {% else %}
+                    <div class="success-message" id="success-msg">
+                        {{ message }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        {% if error %}
+            <div class="error-message" id="error-msg">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form action="" method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="user_name">Username</label>
+                <input 
+                    type="text" 
+                    id="user_name" 
+                    name="user_name" 
+                    placeholder="Enter your username" 
+                    required 
+                    autofocus
+                />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Enter your password" 
+                    required 
+                />
+            </div>
+
+            <button type="submit" class="login-btn">Sign In</button>
+        </form>
+
+        <div class="footer-text">
+            Don't have an account? <a href="/register/">Register here</a>
+        </div>
+    </div>
+
+    {% if error or messages %}
+    <script>
+        setTimeout(function() {
+            var errorMsg = document.getElementById('error-msg');
+            var successMsg = document.getElementById('success-msg');
+            if (errorMsg) {
+                errorMsg.style.opacity = '0';
+                setTimeout(function() {
+                    errorMsg.style.display = 'none';
+                }, 500);
+            }
+            if (successMsg) {
+                successMsg.style.opacity = '0';
+                setTimeout(function() {
+                    successMsg.style.display = 'none';
+                }, 500);
+            }
+        }, 5000);
+    </script>
+    {% endif %}
+</body>
+</html>
